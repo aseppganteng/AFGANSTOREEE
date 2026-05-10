@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AFGAN PAY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(circle at top,#1e293b,#020617);
+
+    overflow:hidden;
+}
+
+
+
+.wrapper{
+
+    width:100%;
+    max-width:470px;
+
+    position:relative;
+
+    border-radius:42px;
+
+    padding:2px;
+
+    overflow:hidden;
+}
+
+
+
+/* border neon smooth */
+
+.wrapper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:42px;
+
+    background:
+    conic-gradient(
+
+    from 0deg,
+
+    transparent 0deg,
+    transparent 320deg,
+
+    #00e5ff 335deg,
+    #ff00cc 348deg,
+    #00ff88 360deg
+
+    );
+
+    animation:borderMove 6s linear infinite;
+
+    filter:
+    blur(1px)
+    saturate(1.2);
+
+}
+
+
+
+@keyframes borderMove{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    100%{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+
+
+
+.card{
+
+    position:relative;
+
+    z-index:2;
+
+    background:
+    rgba(5,10,25,.96);
+
+    border-radius:40px;
+
+    padding:24px;
+
+    color:white;
+}
+
+
+
+
+
+.header{
+
+    background:
+    rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:28px;
+
+    padding:18px;
+
+    margin-bottom:16px;
+}
+
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+}
+
+
+
+.avatar{
+
+    width:60px;
+    height:60px;
+
+    border-radius:22px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+
+    font-weight:800;
+}
+
+
+
+.brandInfo{
+
+    flex:1;
+}
+
+
+
+.topTitle{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+
+
+.title{
+
+    font-size:28px;
+
+    font-weight:800;
+}
+
+
+
+.verify{
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:#0ea5e9;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:11px;
+}
+
+
+
+.sub{
+
+    margin-top:5px;
+
+    color:#94a3b8;
+
+    font-size:13px;
+}
+
+
+
+
+
+.menu{
+
+    background:
+    rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:28px;
+
+    margin-bottom:14px;
+
+    overflow:hidden;
+}
+
+
+
+.top{
+
+    padding:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    cursor:pointer;
+}
+
+
+
+.logo{
+
+    width:52px;
+    height:52px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-weight:700;
+}
+
+
+
+.qris{background:#10b981;}
+.dana{background:#0ea5e9;}
+.ovo{background:#8b5cf6;}
+.shopee{background:#f97316;}
+
+
+
+.name{
+
+    flex:1;
+
+    font-weight:700;
+}
+
+
+
+.arrow{
+
+    transition:.35s;
+}
+
+
+.arrow.active{
+
+    transform:rotate(90deg);
+}
+
+
+
+
+
+.content{
+
+    display:grid;
+
+    grid-template-rows:0fr;
+
+    transition:.35s;
+}
+
+
+.content.active{
+
+    grid-template-rows:1fr;
+}
+
+
+
+.inner{
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:translateY(-8px);
+
+    transition:.35s;
+
+    text-align:center;
+}
+
+
+.inner.active{
+
+    opacity:1;
+
+    transform:none;
+
+    padding-bottom:18px;
+}
+
+
+
+.qr{
+
+    width:180px;
+
+    border-radius:24px;
+
+    background:white;
+
+    padding:8px;
+
+    cursor:pointer;
+}
+
+
+
+.number{
+
+    font-size:22px;
+
+    font-weight:800;
+
+    margin-top:8px;
+}
+
+
+
+.owner{
+
+    margin-top:6px;
+
+    color:#94a3b8;
+
+    font-size:13px;
+}
+
+
+
+.copyBtn{
+
+    margin-top:14px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:12px 24px;
+
+    border-radius:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+
+
+
+
+#qrModal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.85);
+
+    z-index:999;
+}
+
+
+
+.bigQR{
+
+    width:85%;
+
+    max-width:420px;
+
+    border-radius:30px;
+
+    background:white;
+
+    padding:12px;
+
+}
+
+</style>
+</head>
+<body>
+
+
+
+<div class="wrapper">
+
+<div class="card">
+
+
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="avatar">
+            A
+        </div>
+
+
+        <div class="brandInfo">
+
+            <div class="topTitle">
+
+                <div class="title">
+                    AFGAN PAY
+                </div>
+
+                <div class="verify">
+                    ✓
+                </div>
+
+            </div>
+
+            <div class="sub">
+                Secure Digital Payment
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- QRIS -->
+<div class="menu">
+
+    <div class="top"
+         onclick="toggleMenu(this,'qris')">
+
+        <div class="logo qris">
+            QR
+        </div>
+
+        <div class="name">
+            QRIS
+        </div>
+
+        <div class="arrow">
+            ›
+        </div>
+
+    </div>
+
+    <div class="content"
+         id="qris">
+
+        <div class="inner">
+
+            <img
+            class="qr"
+
+            onclick="openQR(event)"
+
+            src="https://cdn.phototourl.com/free/2026-05-09-3ca7ed4a-f907-4bf8-963f-d9e28d2f40d2.jpg">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- DANA -->
+<div class="menu">
+
+    <div class="top"
+         onclick="toggleMenu(this,'dana')">
+
+        <div class="logo dana">
+            D
+        </div>
+
+        <div class="name">
+            DANA
+        </div>
+
+        <div class="arrow">
+            ›
+        </div>
+
+    </div>
+
+    <div class="content"
+         id="dana">
+
+        <div class="inner">
+
+            <div
+            id="danaNumber"
+            class="number">
+
+                085545200134
+
+            </div>
+
+            <div class="owner">
+                A/N AFGANARINAL*********
+            </div>
+
+            <button
+            class="copyBtn"
+
+            onclick="copyDana(this)">
+
+                Copy
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- OVO -->
+<div class="menu">
+
+    <div class="top"
+         onclick="toggleMenu(this,'ovo')">
+
+        <div class="logo ovo">
+            O
+        </div>
+
+        <div class="name">
+            OVO
+        </div>
+
+        <div class="arrow">
+            ›
+        </div>
+
+    </div>
+
+    <div class="content"
+         id="ovo">
+
+        <div class="inner">
+
+            <div class="number">
+                -
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<!-- SHOPEE -->
+<div class="menu">
+
+    <div class="top"
+         onclick="toggleMenu(this,'shopee')">
+
+        <div class="logo shopee">
+            S
+        </div>
+
+        <div class="name">
+            SHOPEEPAY
+        </div>
+
+        <div class="arrow">
+            ›
+        </div>
+
+    </div>
+
+    <div class="content"
+         id="shopee">
+
+        <div class="inner">
+
+            <div class="number">
+                -
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</div>
+</div>
+
+
+
+
+<div
+id="qrModal"
+
+onclick="closeQR()">
+
+    <img
+    class="bigQR"
+
+    src="https://cdn.phototourl.com/free/2026-05-09-3ca7ed4a-f907-4bf8-963f-d9e28d2f40d2.jpg">
+
+</div>
+
+
+
+
+<script>
+
+function toggleMenu(clicked,id){
+
+    const allContent=document.querySelectorAll(".content");
+    const allInner=document.querySelectorAll(".inner");
+    const allArrow=document.querySelectorAll(".arrow");
+
+    const selected=document.getElementById(id);
+    const arrow=clicked.querySelector(".arrow");
+
+    const isOpen=
+    selected.classList.contains("active");
+
+    allContent.forEach(x=>x.classList.remove("active"));
+    allInner.forEach(x=>x.classList.remove("active"));
+    allArrow.forEach(x=>x.classList.remove("active"));
+
+    if(!isOpen){
+
+        selected.classList.add("active");
+
+        selected.querySelector(".inner")
+        .classList.add("active");
+
+        arrow.classList.add("active");
+
+    }
+
+}
+
+
+
+function copyDana(btn){
+
+    const text=
+    document.getElementById("danaNumber")
+    .innerText;
+
+    navigator.clipboard.writeText(text);
+
+    btn.innerText="Copied";
+
+    setTimeout(()=>{
+
+        btn.innerText="Copy";
+
+    },1000);
+
+}
+
+
+
+function openQR(event){
+
+    event.stopPropagation();
+
+    document.getElementById("qrModal")
+    .style.display="flex";
+
+}
+
+
+
+function closeQR(){
+
+    document.getElementById("qrModal")
+    .style.display="none";
+
+}
+
+</script>
+
+
+</body>
+</html>
